@@ -1,0 +1,16 @@
+name: '📦 Check for Updates'
+
+on:
+  push: {}
+
+jobs:
+  check_updates:
+    runs-on: ubuntu-latest
+    container: swift:6.2
+    steps:
+      - name: '⬇️ Checkout Code'
+        uses: actions/checkout@v6
+
+      - name: '🔄 Check for Updates'
+        run: |
+          swift package update --dry-run
